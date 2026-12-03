@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#221e1f">
+  <meta name="description" content="Painel de administração do CinePoca.">
+  <title>Painel Admin — CinePoca</title>
+  <link rel="stylesheet" href="Global.css">
+  <link rel="stylesheet" href="adm.css">
+</head>
+<body class="pagina-admin">
+
+  <aside class="sidebar">
+    <div class="sidebar-logo">
+      <h2>CinePoca <span>ADM</span></h2>
+    </div>
+    <nav class="sidebar-nav" aria-label="Navegação administrativa">
+      <a class="nav-btn ativo" href="#sec-dashboard" aria-current="page">Dashboard</a>
+      <a class="nav-btn" href="#sec-filmes">Gerenciar Filmes</a>
+      <a class="nav-btn" href="#sec-usuarios">Usuários</a>
+      <a class="nav-btn" href="#sec-sistema">Sistema</a>
+    </nav>
+    <div class="sidebar-footer">
+      <p id="admin-nome">Olá, Admin</p>
+      <a id="btn-sair" class="btn btn-perigo" href="Login.html?modo=login">Sair da Conta</a>
+    </div>
+  </aside>
+
+  <main class="admin-conteudo">
+
+    <!-- DASHBOARD -->
+    <section id="sec-dashboard" class="admin-secao ativa" aria-labelledby="titulo-dashboard">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="sobretitulo">CENTRAL DE CONTROLE</p>
+          <h1 id="titulo-dashboard">Visão Geral</h1>
+          <p class="texto-suave">Acompanhe os principais dados da plataforma.</p>
+        </div>
+      </div>
+      <div class="cards-grid">
+        <div class="card-estatistica">
+          <h3>Total de Filmes</h3>
+          <p id="est-filmes">0</p>
+        </div>
+        <div class="card-estatistica">
+          <h3>Total de Usuários</h3>
+          <p id="est-usuarios">0</p>
+        </div>
+        <div class="card-estatistica">
+          <h3>Total de Pessoas (Elenco)</h3>
+          <p id="est-pessoas">0</p>
+        </div>
+        <div class="card-estatistica">
+          <h3>Total de Avaliações</h3>
+          <p id="est-avaliacoes">0</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- GERENCIAR FILMES -->
+    <section id="sec-filmes" class="admin-secao oculto">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="sobretitulo">CATÁLOGO</p>
+          <h1>Gerenciar Filmes</h1>
+        </div>
+        <a class="btn btn-primario" href="#sec-cadastrar">Cadastrar filme</a>
+      </div>
+      <div id="aviso-filmes" class="alerta oculto" role="status" aria-live="polite" style="margin-bottom:14px"></div>
+      <div class="filtro-tabela">
+        <label for="busca-filmes">Buscar filme</label>
+        <input type="search" id="busca-filmes" placeholder="Digite um título..." autocomplete="off">
+      </div>
+      <div class="tabela-container">
+        <table class="tabela-admin">
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Título</th>
+              <th>Ano</th>
+              <th>Classificação</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-filmes-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- CADASTRAR FILME -->
+    <section id="sec-cadastrar" class="admin-secao oculto" aria-labelledby="titulo-cadastrar">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="sobretitulo">CATÁLOGO</p>
+          <h1 id="titulo-cadastrar">Cadastrar filme</h1>
+        </div>
+        <a class="btn btn-contorno" href="#sec-filmes">Voltar aos filmes</a>
+      </div>
+
+      <form id="form-filme" class="painel form form-filme" novalidate>
+        <div id="alerta-filme" class="alerta oculto" role="alert" tabindex="-1"></div>
+
+        <div class="grade-2">
+          <div class="campo">
+            <label for="f-titulo">Título *</label>
+            <input type="text" id="f-titulo" maxlength="80" placeholder="Ex.: Aventura no Cerrado" required>
+          </div>
+          <div class="campo">
+            <label for="f-ano">Ano de lançamento *</label>
+            <input type="number" id="f-ano" min="1888" inputmode="numeric" placeholder="2026" required>
+          </div>
+          <div class="campo">
+            <label for="f-duracao">Duração (minutos) *</label>
+            <input type="number" id="f-duracao" min="1" max="600" inputmode="numeric" placeholder="110" required>
+          </div>
+          <div class="campo">
+            <label for="f-classificacao">Classificação indicativa *</label>
+            <select id="f-classificacao" required></select>
+          </div>
+        </div>
+
+        <fieldset class="campo">
+          <legend class="rotulo">Gêneros * <small>(escolha de 1 a 3)</small></legend>
+          <div id="f-generos" class="checks"></div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="f-sinopse">Sinopse *</label>
+          <textarea id="f-sinopse" rows="5" maxlength="1200" placeholder="Conte a história sem revelar o final (mínimo de 20 caracteres)."></textarea>
+          <small><span id="contador-sinopse-novo">0</span>/1200 caracteres</small>
+        </div>
+
+        <div class="campo">
+          <label for="f-diretor">Direção</label>
+          <input type="text" id="f-diretor" list="lista-diretores" maxlength="80" autocomplete="off" placeholder="Digite o nome ou escolha da lista">
+          <small>Deixe em branco se a direção ainda não foi divulgada.</small>
+          <div id="f-diretor-foto"></div>
+        </div>
+
+        <fieldset class="campo">
+          <legend class="rotulo">Elenco * <small>(nome do ator ou da atriz e personagem)</small></legend>
+          <div id="f-elenco" class="elenco-linhas"></div>
+          <button type="button" class="btn btn-contorno btn-pequeno" id="btn-add-elenco" style="justify-self:start">Adicionar integrante</button>
+        </fieldset>
+
+        <datalist id="lista-diretores"></datalist>
+        <datalist id="lista-atores"></datalist>
+
+        <fieldset class="campo">
+          <legend class="rotulo">Pôster</legend>
+          <div class="poster-editor">
+            <div class="poster-previa"><img id="poster-previa" alt="Prévia do pôster" class="oculto"></div>
+            <div class="poster-opcoes">
+              <label for="f-paleta">Cor do pôster gerado</label>
+              <select id="f-paleta"></select>
+              <label for="f-poster-arquivo">Ou envie uma imagem (JPG, PNG ou WebP)</label>
+              <input type="file" id="f-poster-arquivo" accept="image/png,image/jpeg,image/webp">
+              <button type="button" class="btn btn-contorno btn-pequeno oculto" id="btn-remover-poster" style="justify-self:start">Remover imagem enviada</button>
+              <small>A imagem é reduzida automaticamente para caber no armazenamento do navegador. Ao enviar uma imagem, a cor do pôster gerado fica desativada.</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-acoes">
+          <button type="submit" class="btn btn-primario">Salvar filme</button>
+          <button type="reset" class="btn btn-contorno">Limpar</button>
+          <a class="btn btn-contorno" href="#sec-filmes">Cancelar</a>
+        </div>
+      </form>
+    </section>
+
+    <!-- USUÁRIOS -->
+    <section id="sec-usuarios" class="admin-secao oculto" aria-labelledby="titulo-usuarios">
+      <div class="cabecalho-secao">
+        <div>
+          <p class="sobretitulo">CONTAS E ACESSOS</p>
+          <h1 id="titulo-usuarios">Gerenciar Usuários</h1>
+        </div>
+      </div>
+      <div class="filtro-tabela">
+        <label for="busca-usuarios">Buscar usuário</label>
+        <input type="search" id="busca-usuarios" placeholder="Nome, e-mail ou perfil..." autocomplete="off">
+      </div>
+      <div class="tabela-container">
+        <table class="tabela-admin">
+          <thead>
+            <tr>
+              <th>Nome</th>
+              <th>E-mail</th>
+              <th>Perfil</th>
+              <th>Ações</th>
+            </tr>
+          </thead>
+          <tbody id="tabela-usuarios-body"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- SISTEMA -->
+    <section id="sec-sistema" class="admin-secao oculto">
+      <h1>Configurações do Sistema</h1>
+      <p class="texto-suave">Esta versão demonstrativa não usa banco de dados. Filmes cadastrados, sinopses editadas, remoções e avaliações ficam salvos apenas neste navegador.</p>
+      <div id="aviso-sistema" class="alerta oculto" role="status" aria-live="polite"></div>
+      <div class="card-perigo">
+        <h3>Restaurar dados de demonstração</h3>
+        <p>Remove o que foi salvo neste navegador e volta ao catálogo original.</p>
+        <button type="button" class="btn btn-perigo" id="btn-restaurar">Restaurar dados</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="dados.js"></script>
+  <script src="adm.js"></script>
+  <script src="adm-cadastro.js"></script>
+</body>
+</html>

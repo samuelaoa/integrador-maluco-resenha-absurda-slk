@@ -1,0 +1,354 @@
+/* ==========================================================================
+   produtor.css — Painel do produtor: lista, novo filme e edição de sinopse
+   ========================================================================== */
+
+.titulo-pagina {
+  font-size: clamp(1.6rem, 4vw, 2.2rem);
+  font-weight: 900;
+}
+
+/* ---------- Cartões de resumo ---------- */
+.cards-resumo {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+  gap: 14px;
+}
+
+.card-resumo {
+  background: var(--cinza-1);
+  border: 1px solid var(--borda);
+  border-top: 4px solid var(--vermelho);
+  border-radius: var(--raio);
+  padding: 18px;
+}
+
+.card-resumo:nth-child(2) {
+  border-top-color: var(--amarelo);
+}
+
+.card-resumo .numero {
+  display: block;
+  font-size: 2.4rem;
+  font-weight: 900;
+  line-height: 1.1;
+}
+
+.card-resumo .rotulo-card {
+  color: var(--texto-2);
+  font-size: 0.9rem;
+}
+
+/* ---------- Tabela de filmes ---------- */
+.tabela-filmes img {
+  width: 44px;
+  height: 66px;
+  object-fit: cover;
+  border-radius: 6px;
+  border: 1px solid var(--borda);
+}
+
+.mini-poster {
+  width: 44px;
+  height: 66px;
+  border-radius: 6px;
+  border: 1px solid var(--borda);
+}
+
+/* A célula continua sendo célula de tabela; quem alinha os botões é o contêiner dentro dela. */
+.tabela-filmes th:last-child,
+.tabela-filmes td.acoes {
+  text-align: center;
+}
+
+.tabela-filmes .acoes-botoes {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+
+.acao-vazio {
+  margin-top: 14px;
+}
+
+/* ---------- Formulário de novo filme ---------- */
+.form-filme {
+  gap: 20px;
+}
+
+.grade-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 16px;
+}
+
+fieldset {
+  border: 0;
+  min-width: 0;
+}
+
+legend.rotulo {
+  font-weight: 600;
+  font-size: 0.9rem;
+  margin-bottom: 8px;
+  padding: 0;
+}
+
+legend small {
+  color: var(--texto-2);
+  font-weight: 400;
+}
+
+.checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.check-chip {
+  position: relative;
+}
+
+.check-chip input {
+  position: absolute;
+  opacity: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  cursor: pointer;
+  margin: 0;
+}
+
+.check-chip span {
+  display: inline-block;
+  padding: 8px 14px;
+  border-radius: 999px;
+  background: var(--cinza-2);
+  border: 1.5px solid var(--borda);
+  font-weight: 600;
+  font-size: 0.88rem;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.check-chip input:checked + span {
+  background: var(--amarelo);
+  border-color: var(--amarelo);
+  color: #111;
+}
+
+.check-chip input:focus-visible + span {
+  outline: 3px solid var(--amarelo);
+  outline-offset: 2px;
+}
+
+.elenco-linhas {
+  display: grid;
+  gap: 14px;
+  margin-bottom: 10px;
+}
+
+.elenco-item {
+  display: grid;
+  gap: 8px;
+  padding: 12px;
+  border: 1px solid var(--borda);
+  border-radius: 10px;
+  background: var(--cinza-2);
+}
+
+.elenco-linha {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 10px;
+  align-items: center;
+}
+
+/* ---------- Foto de ator / diretor ---------- */
+.foto-pessoa {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.foto-pessoa-previa {
+  width: 56px;
+  height: 56px;
+  flex: none;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 50%;
+  background: var(--cinza-3);
+}
+
+.foto-pessoa-previa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.foto-pessoa-campos {
+  display: grid;
+  gap: 6px;
+  flex: 1 1 220px;
+  min-width: 0;
+}
+
+.foto-pessoa-campos label {
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+
+.foto-pessoa-campos small {
+  color: var(--texto-2);
+  font-size: 0.78rem;
+}
+
+.poster-editor {
+  display: grid;
+  grid-template-columns: 150px 1fr;
+  gap: 20px;
+  align-items: start;
+}
+
+.poster-previa {
+  border-radius: 10px;
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  border: 1px solid var(--borda);
+  background: var(--cinza-3);
+}
+
+.poster-previa img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.poster-opcoes {
+  display: grid;
+  gap: 8px;
+}
+
+.poster-opcoes label {
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.form-acoes {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.alerta-sucesso-link {
+  display: inline-block;
+  margin-top: 8px;
+  font-weight: 700;
+  text-decoration: underline;
+}
+
+/* ---------- Edição de sinopse ---------- */
+.editar-previa {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  background: var(--preto);
+  border: 1px solid var(--borda);
+  border-radius: 12px;
+  padding: 12px;
+}
+
+.editar-previa:empty {
+  display: none;
+}
+
+.editar-previa img {
+  width: 56px;
+  height: 84px;
+  object-fit: cover;
+  border-radius: 6px;
+}
+
+.editar-previa strong {
+  display: block;
+  font-size: 1.05rem;
+}
+
+.editar-previa span {
+  color: var(--texto-2);
+  font-size: 0.85rem;
+}
+
+@media (max-width: 719px) {
+  .grade-2 {
+    grid-template-columns: 1fr;
+  }
+
+  .elenco-linha {
+    grid-template-columns: 1fr auto;
+  }
+
+  .elenco-linha input[list] {
+    grid-column: 1 / -1;
+  }
+
+  .elenco-linha input[type="text"]:not([list]) {
+    grid-column: 1;
+  }
+
+  .poster-editor {
+    grid-template-columns: 1fr;
+  }
+
+  .poster-previa {
+    width: 140px;
+  }
+
+  .form-acoes .btn {
+    flex: 1 1 100%;
+  }
+
+  /* Tabela vira lista de cartões no celular */
+  .tabela-filmes {
+    min-width: 0;
+  }
+
+  .tabela-filmes thead {
+    display: none;
+  }
+
+  .tabela-filmes,
+  .tabela-filmes tbody,
+  .tabela-filmes tr,
+  .tabela-filmes td {
+    display: block;
+    width: 100%;
+  }
+
+  .tabela-filmes tr {
+    padding: 12px;
+    border-bottom: 1px solid var(--borda);
+  }
+
+  .tabela-filmes td {
+    border: 0;
+    padding: 4px 0;
+  }
+
+  .tabela-filmes td::before {
+    content: attr(data-rotulo) ": ";
+    color: var(--texto-2);
+    font-size: 0.8rem;
+  }
+
+  .tabela-filmes td[data-rotulo="Pôster"]::before,
+  .tabela-filmes td[data-rotulo="Ações"]::before {
+    content: "";
+  }
+
+  .tabela-filmes td.acoes {
+    padding-top: 8px;
+  }
+}

@@ -1,0 +1,122 @@
+.pagina-login {
+  position: relative;
+  isolation: isolate;
+  background: #221e1f;
+  overflow-x: hidden;
+}
+
+.pagina-login::before,
+.pagina-login::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+}
+
+.pagina-login::before {
+  inset: -30%;
+  z-index: -2;
+  background: var(--parede) 0 0 / 420px 368px repeat;
+  transform: rotate(-9deg);
+  opacity: 1;
+}
+
+.pagina-login::after {
+  z-index: -1;
+  background:
+    linear-gradient(90deg, rgba(34, 30, 31, 0.7), rgba(34, 30, 31, 0.2) 48%, rgba(34, 30, 31, 0.7)),
+    linear-gradient(0deg, rgba(34, 30, 31, 0.55), rgba(34, 30, 31, 0.1) 45%, rgba(34, 30, 31, 0.7));
+}
+
+.login-pagina {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 14px;
+  padding: 32px 16px 24px;
+}
+
+.login-cartao {
+  width: 100%;
+  max-width: 480px;
+  background: rgba(38, 33, 34, 0.94);
+  border: 1px solid var(--borda);
+  border-top: 3px solid var(--amarelo);
+  border-radius: 18px;
+  padding: 28px 26px 26px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.72), 0 0 26px rgba(255, 48, 56, 0.12);
+  display: grid;
+  gap: 16px;
+  backdrop-filter: blur(10px);
+}
+
+.login-marca {
+  display: flex;
+  justify-content: center;
+  padding-bottom: 4px;
+}
+
+.login-cartao h1 {
+  text-align: center;
+  font-size: 1.6rem;
+  font-weight: 800;
+}
+
+.login-cartao > p.texto-suave {
+  text-align: center;
+  margin-top: -8px;
+  font-size: 0.95rem;
+}
+
+.links-form {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+  font-size: 0.88rem;
+}
+
+.links-form a {
+  color: var(--amarelo);
+  font-weight: 600;
+}
+
+.links-form a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 599px) {
+  .login-pagina {
+    padding: 22px 12px;
+  }
+
+  .login-cartao {
+    padding: 22px 16px 20px;
+    border-radius: 14px;
+  }
+
+  .login-cartao h1 {
+    font-size: 1.35rem;
+  }
+}
+
+@media (min-width: 900px) {
+  .login-pagina {
+    padding-top: 48px;
+  }
+
+  .login-cartao {
+    padding: 34px 36px 30px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pagina-login::before,
+  .pagina-login::after,
+  .login-cartao,
+  .login-cartao * {
+    transition: none;
+  }
+}

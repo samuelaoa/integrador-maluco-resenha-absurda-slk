@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Conheça os atores, atrizes e diretores dos filmes do CinePoca.">
+  <meta name="theme-color" content="#221e1f">
+  <title>Elenco — CinePoca</title>
+  <link rel="stylesheet" href="Global.css">
+  <link rel="stylesheet" href="elenco.css">
+</head>
+<body class="fundo-marcas">
+  <div id="cabecalho"></div>
+  <main id="conteudo" class="container pagina">
+    <nav class="migalhas" id="migalhas" aria-label="Você está em"></nav>
+
+    <section id="vista-filme" class="oculto" aria-labelledby="titulo-vista-filme">
+      <header class="elenco-cabecalho">
+        <div class="elenco-poster" id="elenco-poster" role="img" aria-label="Pôster do filme"></div>
+        <div class="elenco-introducao">
+          <p class="texto-suave">Conheça quem está por trás da produção</p>
+          <h1 id="titulo-vista-filme"></h1>
+          <p class="texto-suave" id="subtitulo-vista-filme"></p>
+          <a class="btn btn-contorno btn-pequeno" id="link-voltar-filme" href="filme.html">Voltar à ficha do filme</a>
+        </div>
+      </header>
+      <section class="secao" aria-labelledby="titulo-direcao">
+        <h2 class="secao-titulo" id="titulo-direcao">Direção</h2>
+        <div id="grid-direcao" class="grid-pessoas elenco-grade"></div>
+      </section>
+      <section class="secao" aria-labelledby="titulo-atores">
+        <h2 class="secao-titulo" id="titulo-atores">Atores e personagens</h2>
+        <div id="grid-elenco-filme" class="grid-pessoas elenco-grade"></div>
+      </section>
+    </section>
+
+    <section id="vista-pessoa" class="oculto" aria-labelledby="nome-pessoa">
+      <header class="pessoa-topo">
+        <div class="pessoa-foto"><img id="pessoa-foto-img" alt=""></div>
+        <div class="pessoa-info">
+          <span class="pessoa-funcao" id="pessoa-funcao"></span>
+          <h1 id="nome-pessoa"></h1>
+          <dl class="pessoa-dados" id="pessoa-dados"></dl>
+          <p class="pessoa-bio" id="pessoa-bio"></p>
+          <a class="btn btn-contorno btn-pequeno oculto" id="link-voltar-pessoa" href="elenco.html">Voltar ao elenco</a>
+        </div>
+      </header>
+      <section class="secao" aria-labelledby="titulo-filmografia">
+        <div class="secao-cabecalho">
+          <h2 class="secao-titulo" id="titulo-filmografia">Filmografia</h2>
+          <span class="texto-suave" id="contagem-filmografia"></span>
+        </div>
+        <div id="grid-filmografia" class="grid-filmes"></div>
+      </section>
+    </section>
+
+    <section id="vista-indice" class="oculto" aria-labelledby="titulo-indice">
+      <header class="indice-cabecalho">
+        <p class="texto-amarelo indice-sobretitulo">CinePoca apresenta</p>
+        <h1 id="titulo-indice" class="titulo-pagina">Elenco e direção</h1>
+        <p class="texto-suave">Conheça os profissionais que dão vida às histórias do nosso catálogo.</p>
+      </header>
+      <div class="campo busca-elenco">
+        <label for="busca-elenco">Buscar ator, atriz ou diretor pelo nome</label>
+        <input type="search" id="busca-elenco" placeholder="Ex.: Nolan" autocomplete="off">
+        <p id="busca-elenco-status" class="texto-suave" aria-live="polite"></p>
+      </div>
+      <div class="chips filtros-elenco" id="filtros-elenco" role="group" aria-label="Filtrar por função">
+        <button type="button" class="chip ativo" data-filtro="todos" aria-pressed="true">Todos</button>
+        <button type="button" class="chip" data-filtro="atores" aria-pressed="false">Atores e atrizes</button>
+        <button type="button" class="chip" data-filtro="diretores" aria-pressed="false">Direção</button>
+      </div>
+      <div id="grid-indice" class="grid-pessoas elenco-grade"></div>
+    </section>
+
+    <div id="nao-encontrado" class="vazio oculto" role="status">
+      <strong>Não encontramos o que você procura</strong>
+      Esse filme ou essa pessoa não está disponível no catálogo.
+      <p class="acao-vazio"><a class="btn btn-amarelo" href="elenco.html">Ver todo o elenco</a></p>
+    </div>
+  </main>
+  <div id="rodape"></div>
+  <script src="dados.js"></script>
+  <script src="layout.js"></script>
+  <script src="elenco.js"></script>
+</body>
+</html>

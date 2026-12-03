@@ -1,0 +1,345 @@
+.filme-topo {
+  display: grid;
+  grid-template-columns: minmax(230px, 310px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(22px, 4vw, 38px);
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 0 0, rgba(255, 138, 36, 0.16), transparent 58%), var(--cinza-1);
+  padding: clamp(18px, 4vw, 32px);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.24);
+}
+
+.filme-poster {
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 15px;
+  background: var(--cinza-3);
+  box-shadow: var(--sombra);
+}
+
+.filme-poster img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.filme-poster .poster-arte {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0.08), rgba(0, 0, 0, 0.68));
+  color: #fff8ef;
+  text-align: center;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.85);
+}
+
+.filme-poster .poster-arte strong {
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  font-weight: 900;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+}
+
+.filme-poster .poster-selo {
+  font-size: 0.62rem;
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.filme-info {
+  display: grid;
+  align-content: start;
+  gap: 17px;
+  min-width: 0;
+}
+
+.filme-info h1 {
+  font-size: clamp(2rem, 5vw, 3.4rem);
+  font-weight: 900;
+  letter-spacing: -0.05em;
+}
+
+.filme-ano {
+  color: var(--texto-2);
+  font-size: 0.52em;
+  font-weight: 600;
+  letter-spacing: 0;
+}
+
+.filme-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  color: var(--texto-2);
+}
+
+.classificacao-bloco {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  max-width: 480px;
+  border: 1px solid var(--borda);
+  border-left: 4px solid var(--amarelo);
+  border-radius: 12px;
+  background: rgba(9, 6, 6, 0.7);
+  padding: 12px 15px;
+}
+
+.classificacao-bloco strong {
+  display: block;
+  font-size: 0.93rem;
+}
+
+.classificacao-bloco p {
+  margin-top: 2px;
+  color: var(--texto-2);
+  font-size: 0.85rem;
+}
+
+.nota-bloco {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 11px;
+  padding: 2px 0;
+}
+
+.nota-numero {
+  color: var(--amarelo);
+  font-size: 1.8rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.nota-numero::after,
+.resumo-media:not(.vazia)::after {
+  content: " /10";
+  color: var(--texto-2);
+  font-size: 0.95rem;
+  font-weight: 500;
+}
+
+.sinopse-titulo {
+  margin-bottom: 5px;
+  color: var(--amarelo);
+  font-size: 1.05rem;
+}
+
+.sinopse {
+  max-width: 68ch;
+  color: #e6e6ec;
+  font-size: 1rem;
+  line-height: 1.75;
+}
+
+.filme-direcao a {
+  color: var(--amarelo);
+  font-weight: 700;
+}
+
+.filme-direcao a:hover {
+  text-decoration: underline;
+}
+
+.filme-acoes,
+.form-acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.elenco-resumo {
+  grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+  gap: 14px;
+}
+
+.elenco-resumo .card-pessoa {
+  min-height: 100%;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, #271510, #160c0a 76%);
+}
+
+.elenco-resumo .card-pessoa:hover {
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.elenco-resumo .elenco-avatar {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 210, 26, 0.24), transparent 43%), linear-gradient(135deg, #51271f, #20100d);
+  color: var(--amarelo);
+  font-size: 3rem;
+  font-weight: 900;
+}
+
+.elenco-resumo .card-pessoa-info {
+  padding: 11px;
+}
+
+.elenco-resumo .papel {
+  color: var(--amarelo);
+}
+
+.avaliacoes-layout {
+  display: grid;
+  grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
+  align-items: start;
+  gap: 24px;
+}
+
+.resumo-notas {
+  position: sticky;
+  top: 88px;
+  display: grid;
+  gap: 8px;
+  text-align: center;
+}
+
+.resumo-media {
+  color: var(--amarelo);
+  font-size: 3.3rem;
+  font-weight: 900;
+  line-height: 1;
+}
+
+.avaliacoes-principal {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.form-introducao h3,
+.lista-cabecalho h3 {
+  font-size: 1.05rem;
+}
+
+.form-introducao p {
+  margin-top: 4px;
+  font-size: 0.88rem;
+}
+
+.campo-nota {
+  max-width: 200px;
+}
+
+.lista-cabecalho {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--borda);
+}
+
+.lista-cabecalho span {
+  font-size: 0.82rem;
+}
+
+.lista-avaliacoes {
+  display: grid;
+  gap: 12px;
+}
+
+.avaliacao {
+  border: 1px solid var(--borda);
+  border-radius: 13px;
+  background: linear-gradient(160deg, #20110d, #160c0a);
+  padding: 16px;
+}
+
+.avaliacao-topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 11px;
+  margin-bottom: 9px;
+}
+
+.avaliacao-avatar {
+  display: grid;
+  flex: 0 0 40px;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px solid rgba(255, 255, 255, 0.15);
+  border-radius: 50%;
+  background: var(--vermelho);
+  color: #fff;
+  font-weight: 800;
+}
+
+.avaliacao-quem {
+  flex: 1;
+  min-width: 0;
+}
+
+.avaliacao-quem strong {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.avaliacao-quem small {
+  color: var(--texto-2);
+}
+
+.avaliacao-nota {
+  padding: 3px 10px;
+  border: 1px solid var(--borda);
+  border-radius: 6px;
+  color: var(--amarelo);
+  font-weight: 800;
+}
+
+.avaliacao-texto {
+  overflow-wrap: anywhere;
+  color: #e6e6ec;
+  white-space: pre-wrap;
+}
+
+.acao-vazio {
+  margin-top: 14px;
+}
+
+@media (max-width: 800px) {
+  .filme-topo {
+    grid-template-columns: minmax(180px, 240px) minmax(0, 1fr);
+  }
+
+  .avaliacoes-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .resumo-notas {
+    position: static;
+  }
+}
+
+@media (max-width: 600px) {
+  .filme-topo {
+    grid-template-columns: 1fr;
+  }
+
+  .filme-poster {
+    width: min(72%, 250px);
+    margin-inline: auto;
+  }
+
+  .filme-acoes .btn,
+  .form-acoes .btn {
+    flex: 1 1 100%;
+  }
+}

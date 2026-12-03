@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Catálogo demonstrativo de filmes do CinePoca, sem banco de dados.">
+  <meta name="theme-color" content="#000000">
+  <title>Catálogo — CinePoca</title>
+  <link rel="stylesheet" href="Global.css">
+  <link rel="stylesheet" href="catalogo.css">
+</head>
+<body>
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" class="container pagina">
+    <!-- Os botões de gênero são criados pelo catalogo.js a partir dos filmes -->
+    <fieldset class="filtro-genero" id="filtro-genero">
+      <legend>Filtrar filmes por gênero</legend>
+    </fieldset>
+
+    <div class="campo catalogo-busca">
+      <label for="busca-filmes">Buscar filme pelo título</label>
+      <input type="search" id="busca-filmes" placeholder="Ex.: Órbita" autocomplete="off">
+      <p id="busca-status" class="texto-suave" aria-live="polite"></p>
+    </div>
+
+    <div class="catalogo-conteudo">
+      <section class="hero" aria-labelledby="destaque-titulo">
+        <div class="hero-conteudo">
+          <div class="hero-poster" id="destaque-poster"></div>
+          <div class="hero-texto">
+            <span class="hero-selo">Destaque do dia</span>
+            <h1 id="destaque-titulo"></h1>
+            <div class="hero-meta" id="destaque-meta"></div>
+            <p class="hero-sinopse" id="destaque-sinopse"></p>
+            <div class="hero-acoes">
+              <a class="btn btn-primario" id="destaque-link" href="filme.html">Ver filme</a>
+              <a class="btn btn-contorno" href="#todos-os-filmes">Explorar filmes</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-sugestoes">
+        <div class="secao-cabecalho"><h2 class="secao-titulo" id="titulo-sugestoes">Sugestões para você</h2></div>
+        <div class="fila-filmes" id="fila-sugestoes"></div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-melhores">
+        <div class="secao-cabecalho"><h2 class="secao-titulo" id="titulo-melhores">Mais bem avaliados</h2></div>
+        <div class="fila-filmes" id="fila-melhores"></div>
+      </section>
+
+      <section class="secao" aria-labelledby="titulo-lancamentos">
+        <div class="secao-cabecalho"><h2 class="secao-titulo" id="titulo-lancamentos">Lançamentos</h2></div>
+        <div class="fila-filmes" id="fila-lancamentos"></div>
+      </section>
+
+      <section class="secao" id="todos-os-filmes" aria-labelledby="titulo-todos">
+        <div class="secao-cabecalho"><h2 class="secao-titulo" id="titulo-todos">Todos os filmes</h2></div>
+        <div class="grid-filmes" id="grid-todos"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="rodape"></div>
+  <script src="dados.js"></script>
+  <script src="layout.js"></script>
+  <script src="catalogo.js"></script>
+</body>
+</html>

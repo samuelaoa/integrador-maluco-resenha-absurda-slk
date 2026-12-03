@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Painel do produtor do CinePoca: cadastre novos filmes e edite sinopses.">
+  <meta name="theme-color" content="#221e1f">
+  <title>Painel do produtor — CinePoca</title>
+  <link rel="stylesheet" href="Global.css">
+  <link rel="stylesheet" href="produtor.css">
+</head>
+<body class="fundo-estudio">
+
+  <div id="cabecalho"></div>
+
+  <main id="conteudo" class="container pagina">
+
+    <h1 class="titulo-pagina">Painel do produtor</h1>
+    <p class="texto-suave" id="saudacao"></p>
+
+    <nav class="abas" aria-label="Seções do painel" style="margin-top:18px">
+      <a class="aba ativo" data-aba="painel" href="#aba-painel">Painel</a>
+      <a class="aba" data-aba="novo" href="#aba-novo">Adicionar filme</a>
+      <a class="aba" data-aba="editar" href="#aba-editar">Editar sinopse</a>
+    </nav>
+
+    <!-- ABA: PAINEL -->
+    <section id="aba-painel" aria-label="Painel">
+      <div id="aviso-painel" class="alerta oculto" role="status" aria-live="polite"></div>
+      <div class="cards-resumo" id="cards-resumo"></div>
+      <div class="secao-cabecalho" style="margin-top:28px">
+        <h2 class="secao-titulo">Seus filmes</h2>
+        <a class="btn btn-primario btn-pequeno" href="#aba-novo">Novo filme</a>
+      </div>
+
+      <div id="vazio-filmes" class="vazio oculto">
+        <strong>Você ainda não cadastrou nenhum filme</strong>
+        Os filmes que você cadastrar aparecem aqui, e você pode editá-los ou excluí-los.
+        <p class="acao-vazio"><a class="btn btn-amarelo" href="#aba-novo">Cadastrar filme</a></p>
+      </div>
+
+      <div class="tabela-wrap" id="tabela-filmes-wrap">
+        <table class="tabela tabela-filmes">
+          <thead>
+            <tr><th>Pôster</th><th>Título</th><th>Ano</th><th>Gêneros</th><th>Nota</th><th>Ações</th></tr>
+          </thead>
+          <tbody id="corpo-filmes"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ABA: NOVO FILME -->
+    <section id="aba-novo" class="oculto" aria-label="Adicionar novo filme">
+      <form id="form-filme" class="painel form form-filme" novalidate>
+        <h2 class="secao-titulo">Cadastrar novo filme</h2>
+        <div id="alerta-filme" class="alerta oculto" role="alert" tabindex="-1"></div>
+
+        <div class="grade-2">
+          <div class="campo">
+            <label for="f-titulo">Título *</label>
+            <input type="text" id="f-titulo" maxlength="80" placeholder="Ex.: Aventura no Cerrado" required>
+          </div>
+          <div class="campo">
+            <label for="f-ano">Ano de lançamento *</label>
+            <input type="number" id="f-ano" min="1888" inputmode="numeric" placeholder="2026" required>
+          </div>
+          <div class="campo">
+            <label for="f-duracao">Duração (minutos) *</label>
+            <input type="number" id="f-duracao" min="1" max="600" inputmode="numeric" placeholder="110" required>
+          </div>
+          <div class="campo">
+            <label for="f-classificacao">Classificação indicativa *</label>
+            <select id="f-classificacao" required></select>
+          </div>
+        </div>
+
+        <fieldset class="campo grupo-checks">
+          <legend class="rotulo">Gêneros * <small>(escolha de 1 a 3)</small></legend>
+          <div id="f-generos" class="checks"></div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="f-sinopse">Sinopse *</label>
+          <textarea id="f-sinopse" rows="5" maxlength="1200" placeholder="Conte a história sem revelar o final (mínimo de 20 caracteres)."></textarea>
+          <small><span id="contador-sinopse-novo">0</span>/1200 caracteres</small>
+        </div>
+
+        <div class="campo">
+          <label for="f-diretor">Direção</label>
+          <input type="text" id="f-diretor" list="lista-diretores" maxlength="80" autocomplete="off" placeholder="Digite o nome ou escolha da lista">
+          <small>Deixe em branco se a direção ainda não foi divulgada.</small>
+          <div id="f-diretor-foto"></div>
+        </div>
+
+        <fieldset class="campo">
+          <legend class="rotulo">Elenco * <small>(nome do ator ou da atriz e personagem)</small></legend>
+          <div id="f-elenco" class="elenco-linhas"></div>
+          <button type="button" class="btn btn-contorno btn-pequeno" id="btn-add-elenco" style="justify-self:start">Adicionar integrante</button>
+        </fieldset>
+
+        <datalist id="lista-diretores"></datalist>
+        <datalist id="lista-atores"></datalist>
+
+        <fieldset class="campo">
+          <legend class="rotulo">Pôster</legend>
+          <div class="poster-editor">
+            <div class="poster-previa"><img id="poster-previa" alt="Prévia do pôster" class="oculto"></div>
+            <div class="poster-opcoes">
+              <label for="f-paleta">Cor do pôster gerado</label>
+              <select id="f-paleta"></select>
+              <label for="f-poster-arquivo">Ou envie uma imagem (JPG, PNG ou WebP)</label>
+              <input type="file" id="f-poster-arquivo" accept="image/png,image/jpeg,image/webp">
+              <button type="button" class="btn btn-contorno btn-pequeno oculto" id="btn-remover-poster" style="justify-self:start">Remover imagem enviada</button>
+              <small>A imagem é reduzida automaticamente para caber no armazenamento do navegador. Ao enviar uma imagem, a cor do pôster gerado fica desativada.</small>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="form-acoes">
+          <button type="submit" class="btn btn-primario">Salvar filme</button>
+          <button type="reset" class="btn btn-contorno" id="btn-limpar-filme">Limpar</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ABA: EDITAR SINOPSE -->
+    <section id="aba-editar" class="oculto" aria-label="Editar sinopse">
+      <form id="form-sinopse" class="painel form" novalidate>
+        <h2 class="secao-titulo">Editar sinopse</h2>
+        <div id="alerta-sinopse" class="alerta oculto" role="alert"></div>
+
+        <div class="campo">
+          <label for="e-filme">Filme</label>
+          <select id="e-filme"></select>
+        </div>
+
+        <div class="editar-previa" id="editar-previa"></div>
+
+        <div class="campo">
+          <label for="e-sinopse">Sinopse</label>
+          <textarea id="e-sinopse" rows="7" maxlength="1200"></textarea>
+          <small><span id="contador-sinopse-edit">0</span>/1200 caracteres · mínimo de 20</small>
+        </div>
+
+        <p class="texto-suave" id="editar-historico"></p>
+
+        <div class="form-acoes">
+          <button type="submit" class="btn btn-primario" id="btn-salvar-sinopse">Salvar sinopse</button>
+          <button type="button" class="btn btn-contorno" id="btn-desfazer-sinopse">Restaurar sinopse original</button>
+          <a class="btn btn-contorno" id="link-ver-filme" href="catalogo.html">Ver ficha do filme</a>
+        </div>
+      </form>
+    </section>
+
+  </main>
+
+  <div id="rodape"></div>
+  <script src="dados.js"></script>
+  <script src="layout.js"></script>
+  <script src="produtor.js"></script>
+</body>
+</html>

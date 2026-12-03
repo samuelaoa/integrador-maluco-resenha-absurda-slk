@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Veja a ficha do filme, conheça o elenco e compartilhe sua avaliação no CinePoca.">
+  <meta name="theme-color" content="#090606">
+  <title>Filme — CinePoca</title>
+  <link rel="stylesheet" href="Global.css">
+  <link rel="stylesheet" href="filme.css">
+</head>
+<body>
+  <div id="cabecalho"></div>
+  <main id="conteudo" class="container pagina">
+    <nav class="migalhas" aria-label="Você está em">
+      <a href="catalogo.html">Catálogo</a>
+      <span aria-hidden="true">›</span>
+      <span id="migalha-titulo">Filme</span>
+    </nav>
+
+    <section id="filme-topo" class="filme-topo" aria-live="polite"></section>
+
+    <section id="secao-elenco" class="secao oculto" aria-labelledby="titulo-elenco">
+      <div class="secao-cabecalho">
+        <h2 class="secao-titulo" id="titulo-elenco">Elenco e direção</h2>
+        <a class="link-ver-todos" id="link-elenco-completo" href="elenco.html">Ver elenco completo <span aria-hidden="true">→</span></a>
+      </div>
+      <div id="grid-elenco" class="grid-pessoas elenco-resumo"></div>
+    </section>
+
+    <section id="secao-avaliacoes" class="secao oculto" aria-labelledby="titulo-avaliacoes">
+      <div class="secao-cabecalho">
+        <h2 class="secao-titulo" id="titulo-avaliacoes">Avaliações e comentários</h2>
+      </div>
+      <div class="avaliacoes-layout">
+        <aside class="painel resumo-notas" id="resumo-notas" aria-label="Resumo das avaliações"></aside>
+        <div class="avaliacoes-principal">
+          <form id="form-avaliacao" class="painel form">
+            <div class="form-introducao">
+              <h3 id="titulo-form-avaliacao">Compartilhe sua opinião</h3>
+              <p class="texto-suave">Sua avaliação ajuda outras pessoas a escolher o próximo filme.</p>
+            </div>
+            <div id="aviso-avaliacao" class="alerta oculto" role="status" aria-live="polite"></div>
+            <div class="campo campo-nota">
+              <label for="nota-avaliacao">Sua nota (de 0 a 10)</label>
+              <input type="number" id="nota-avaliacao" min="0" max="10" step="0.1" inputmode="decimal" placeholder="Ex.: 8,5" required>
+            </div>
+            <div class="campo">
+              <label for="nome-avaliacao">Seu nome</label>
+              <input type="text" id="nome-avaliacao" maxlength="40" placeholder="Como devemos chamar você?" required>
+            </div>
+            <div class="campo">
+              <label for="texto-avaliacao">Comentário</label>
+              <textarea id="texto-avaliacao" rows="4" maxlength="500" placeholder="O que você achou do filme?" required></textarea>
+              <small><span id="contador">0</span>/500 caracteres</small>
+            </div>
+            <div class="form-acoes">
+              <button type="submit" class="btn btn-primario" id="btn-publicar">Publicar avaliação</button>
+            </div>
+          </form>
+          <div class="lista-cabecalho">
+            <h3>O que o público achou</h3>
+            <span class="texto-suave" id="contagem-comentarios"></span>
+          </div>
+          <ul id="lista-avaliacoes" class="lista-avaliacoes" aria-label="Comentários dos espectadores" aria-live="polite"></ul>
+        </div>
+      </div>
+    </section>
+
+    <div id="nao-encontrado" class="vazio oculto" role="status">
+      <strong>Filme não encontrado</strong>
+      Esse título não está disponível no catálogo.
+      <p class="acao-vazio"><a class="btn btn-amarelo" href="catalogo.html">Voltar ao catálogo</a></p>
+    </div>
+  </main>
+  <div id="rodape"></div>
+  <script src="dados.js"></script>
+  <script src="layout.js"></script>
+  <script src="filme.js"></script>
+</body>
+</html>

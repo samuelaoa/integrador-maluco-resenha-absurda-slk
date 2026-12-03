@@ -1,0 +1,253 @@
+.titulo-pagina {
+  margin: 0 0 8px;
+  font-size: clamp(1.8rem, 4vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: -0.035em;
+}
+
+.indice-cabecalho {
+  margin: 4px 0 24px;
+}
+
+.indice-sobretitulo {
+  margin-bottom: 6px;
+  font-size: 0.78rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.busca-elenco {
+  max-width: 480px;
+  margin-bottom: 18px;
+}
+
+.filtros-elenco {
+  margin: 0 0 22px;
+}
+
+.filtros-elenco .chip {
+  cursor: pointer;
+}
+
+.elenco-cabecalho,
+.pessoa-topo {
+  display: grid;
+  align-items: center;
+  gap: 28px;
+  overflow: hidden;
+  border: 1px solid var(--borda);
+  border-radius: 20px;
+  background: radial-gradient(ellipse at 0 0, rgba(255, 48, 56, 0.14), transparent 58%), var(--cinza-1);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.22);
+}
+
+.elenco-cabecalho {
+  grid-template-columns: 170px minmax(0, 1fr);
+  padding: 24px;
+}
+
+.elenco-poster {
+  overflow: hidden;
+  aspect-ratio: 2 / 3;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  background: var(--cinza-3);
+  box-shadow: var(--sombra);
+}
+
+.elenco-poster .poster-arte strong {
+  font-size: 1rem;
+}
+
+.elenco-poster img,
+.pessoa-foto img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.elenco-introducao h1 {
+  margin: 5px 0 8px;
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.elenco-introducao .btn,
+.pessoa-info .btn {
+  margin-top: 18px;
+}
+
+.elenco-grade {
+  grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  gap: 18px;
+}
+
+.elenco-grade .card-pessoa {
+  min-width: 0;
+  border-color: rgba(255, 255, 255, 0.1);
+  background: linear-gradient(160deg, #3a3031, #2c2627 76%);
+  text-align: left;
+}
+
+.elenco-grade .card-pessoa:hover {
+  border-color: var(--amarelo);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+}
+
+.elenco-avatar {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 50% 35%, rgba(255, 210, 26, 0.26), transparent 43%), linear-gradient(135deg, #5a3a33, #2f2829);
+  color: var(--amarelo);
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+  font-weight: 900;
+  letter-spacing: -0.07em;
+}
+
+.elenco-grade .card-pessoa-info {
+  padding: 13px 14px 15px;
+}
+
+.elenco-grade .card-pessoa strong {
+  font-size: 1rem;
+}
+
+.elenco-grade .card-pessoa .papel {
+  color: var(--amarelo);
+  font-size: 0.82rem;
+}
+
+.pessoa-topo {
+  grid-template-columns: minmax(190px, 280px) minmax(0, 1fr);
+  align-items: start;
+  padding: clamp(20px, 4vw, 34px);
+}
+
+.pessoa-foto {
+  overflow: hidden;
+  aspect-ratio: 1;
+  border: 2px solid rgba(255, 210, 26, 0.8);
+  border-radius: 18px;
+  background: var(--cinza-3);
+  box-shadow: var(--sombra);
+}
+
+.pessoa-foto img {
+  background: radial-gradient(circle at 50% 35%, rgba(255, 210, 26, 0.26), transparent 43%), linear-gradient(135deg, #5a3a33, #2f2829);
+}
+
+.pessoa-funcao {
+  display: inline-flex;
+  margin-bottom: 10px;
+  padding: 5px 12px;
+  border: 1px solid rgba(255, 210, 26, 0.38);
+  border-radius: 999px;
+  background: rgba(255, 210, 26, 0.1);
+  color: var(--amarelo);
+  font-size: 0.75rem;
+  font-weight: 800;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pessoa-info h1 {
+  font-size: clamp(1.8rem, 4.5vw, 3rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+}
+
+.pessoa-dados {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 7px 16px;
+  margin: 18px 0;
+}
+
+.pessoa-dados dt {
+  color: var(--texto-2);
+}
+
+.pessoa-dados dd {
+  font-weight: 650;
+}
+
+.pessoa-bio {
+  max-width: 66ch;
+  color: #e6e6ec;
+  font-size: 1.02rem;
+}
+
+.acao-vazio {
+  margin-top: 14px;
+}
+
+@media (max-width: 700px) {
+  .elenco-cabecalho {
+    grid-template-columns: 118px minmax(0, 1fr);
+    gap: 18px;
+    padding: 18px;
+  }
+
+  .pessoa-topo {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .pessoa-foto {
+    width: min(100%, 220px);
+    margin-inline: auto;
+  }
+}
+
+@media (max-width: 480px) {
+  .elenco-cabecalho {
+    grid-template-columns: 88px minmax(0, 1fr);
+    gap: 14px;
+    padding: 14px;
+  }
+
+  .elenco-introducao h1 {
+    font-size: 1.5rem;
+  }
+
+  .elenco-introducao .btn {
+    width: 100%;
+    padding-inline: 8px;
+    font-size: 0.78rem;
+  }
+
+  .elenco-grade {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 11px;
+  }
+
+  .elenco-grade .card-pessoa-info {
+    padding: 10px;
+  }
+
+  .pessoa-dados {
+    grid-template-columns: 1fr;
+    gap: 2px;
+  }
+
+  .pessoa-dados dd {
+    margin-bottom: 8px;
+  }
+}
+
+/* Letra inicial centralizada no avatar (o seletor global .card-pessoa span estava vencendo) */
+.elenco-grade .card-pessoa .elenco-avatar {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  color: var(--amarelo);
+  font-size: clamp(2.8rem, 6vw, 4.4rem);
+}
+
+.elenco-grade .card-pessoa .card-pessoa-info strong {
+  color: var(--texto);
+}
